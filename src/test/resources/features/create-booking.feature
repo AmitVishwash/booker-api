@@ -25,7 +25,7 @@ Feature: Create Booking functionality
       | John      | Doe      | 200   | false       | 2024-02-10 | 2024-02-15 | Late checkout  |
       | Maria     | Rossi    | 300   | true        | 2024-03-05 | 2024-03-12 | Airport pickup |
 
-  @booking @negative @case
+  @booking @negative
   Scenario: Create booking fails when Content-Type header is missing
     Given the user has valid authentication token
     And the user have booking details with firstname "Amit" lastname "Verma" price 150 depositpaid "true" checkin "2024-01-01" checkout "2024-01-05" needs "Breakfast"

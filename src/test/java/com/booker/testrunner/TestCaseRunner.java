@@ -10,6 +10,6 @@ import io.cucumber.testng.CucumberOptions;
                 "junit:test-output/cucumber-reports/cucumber.xml",
                 "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"},
         monochrome = true,
-tags = ("@case"))
+tags = ("@createBooking or @updateBooking or @auth"))
 public class TestCaseRunner extends AbstractTestNGCucumberTests {
 }
