@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "reason": {
+      "type": "string",
+      "enum": ["Bad credentials"]
+    }
+  },
+  "required": [
+    "reason"
+  ],
+  "additionalProperties": false
+}

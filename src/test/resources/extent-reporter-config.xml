@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<extentreports>
+    <configuration>
+    <theme>dark</theme>
+    <encoding>UTF-8</encoding>
+    <documentTitle>Restful Booker API Automation Report </documentTitle>
+    <reportName>API Test Execution Results</reportName>
+    <timeStampFormat>MMM dd, yyyy HH:mm:ss</timeStampFormat>
+
+    <css>
+            .test-name { font-weight: bold; }
+            .step-details { margin-left: 20px; }
+    </css>
+    </configuration>
+</extentreports>

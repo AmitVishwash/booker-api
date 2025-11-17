@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Cucumber TestNG Suite">
+    <test name="Cucumber TestNG Runner">
+        <classes>
+            <!-- Replace 'TestRunner' with the actual class name if different -->
+            <class name="com.booker.testrunner.TestCaseRunner"/>
+        </classes>
+    </test>
+</suite>

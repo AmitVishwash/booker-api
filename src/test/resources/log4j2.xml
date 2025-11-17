@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="60">
+    <!-- Properties that can be reused in the config -->
+    <Properties>
+        <!-- Base directory for logs (relative to project root when running from IDE) -->
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Property>
+        <Property name="APP_LOG_ROOT">logs</Property>
+    </Properties>
+
+    <Appenders>
+        <!-- Console appender for quick feedback in IDE / CI -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+        </Console>
+
+        <!-- Rolling file appender for detailed investigation -->
+        <RollingFile
+                name="File"
+                fileName="${APP_LOG_ROOT}/booker-api.log"
+                filePattern="${APP_LOG_ROOT}/booker-api-%d{yyyy-MM-dd}-%i.log">
+
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+
+            <!-- Roll over at 10 MB, keep up to 10 files per day -->
+            <Policies>
+                <SizeBasedTriggeringPolicy size="10MB"/>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+        <RollingFile
+                name="ErrorLogger"
+                fileName="${APP_LOG_ROOT}/errors.log"
+                filePattern="${APP_LOG_ROOT}/errors-%d{yyyy-MM-dd}-%i.log">
+
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+
+            <!-- Roll over at 10 MB, keep up to 10 files per day -->
+            <Policies>
+                <SizeBasedTriggeringPolicy size="10MB"/>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- Application / test package logger -->
+        <Logger name="com.booker" level="debug" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Logger>
+
+        <!-- Root logger: fallback for everything else -->
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+</Configuration>
